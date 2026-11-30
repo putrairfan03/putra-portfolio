@@ -97,6 +97,14 @@ export function ResumePrintModal({ open, onClose }: ResumePrintModalProps) {
                 <span>{RESUME_CONTACT.email}</span>
                 <span>{RESUME_CONTACT.linkedin}</span>
                 <span>{RESUME_CONTACT.github}</span>
+                <a
+                  href={RESUME_CONTACT.jobstreetUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="cv-a4-contact-link"
+                >
+                  JobStreet ↗
+                </a>
               </div>
             </header>
 

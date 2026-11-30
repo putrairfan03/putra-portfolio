@@ -2396,6 +2396,18 @@ body,
   color: var(--charcoal);
 }
 
+.cv-a4-contact-link {
+  color: var(--midnight);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(233, 161, 27, 0.55);
+  transition: color 0.3s var(--ease-arctic), border-color 0.3s var(--ease-arctic);
+}
+
+.cv-a4-contact-link:hover {
+  color: var(--warm-wood);
+  border-color: var(--golden-ice);
+}
+
 .cv-a4-section {
   margin-bottom: 18px;
 }

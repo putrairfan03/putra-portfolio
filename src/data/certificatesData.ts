@@ -18,6 +18,13 @@ export const CERTIFICATES: CertificateItem[] = [
     imageUrl: certUrl('gce.png'),
   },
   {
+    id: 'technical-support-fundamentals',
+    title: 'Technical Support Fundamentals',
+    issuer: 'Google · Coursera',
+    date: 'Nov 2026',
+    imageUrl: certUrl('coursera-ez8ucxp38mzm.png'),
+  },
+  {
     id: 'introduction-to-sql',
     title: 'Introduction to SQL',
     issuer: 'DataCamp',

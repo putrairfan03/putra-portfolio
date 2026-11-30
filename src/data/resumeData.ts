@@ -24,6 +24,9 @@ export const RESUME_PDF_URL = `${import.meta.env.BASE_URL}Putra_Irfan_Resume.pdf
 export const ECERTIFICATES_URL =
   'https://drive.google.com/drive/folders/15hUmKnWlw0z__EniCc7m54exrLcWSHlI?usp=sharing';
 
+export const JOBSTREET_URL =
+  'https://my.jobstreet.com/profiles/putranurizzirfan-binsafnirizal-4p9cjp7qj5';
+
 export const RESUME_FULL_NAME = 'Putra Nurizz Irfan bin Safnirizal';
 
 export const PROFESSIONAL_STATEMENT =
@@ -133,4 +136,6 @@ export const RESUME_CONTACT = {
   githubUrl: 'https://github.com/putrairfan03',
   linkedin: 'linkedin.com/in/putra-nurizz-irfan-bin-safnirizal',
   linkedinUrl: 'https://www.linkedin.com/in/putra-nurizz-irfan-bin-safnirizal/',
+  jobstreet: 'my.jobstreet.com/profiles/putranurizzirfan',
+  jobstreetUrl: JOBSTREET_URL,
 };

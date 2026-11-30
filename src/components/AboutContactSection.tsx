@@ -1,6 +1,6 @@
 import { ArrowUpRightIcon } from './Hero';
 import { useReducedMotion } from '../hooks/useReducedMotion';
-import { ECERTIFICATES_URL, RESUME_PDF_URL } from '../data/resumeData';
+import { ECERTIFICATES_URL, JOBSTREET_URL, RESUME_PDF_URL } from '../data/resumeData';
 
 interface AboutContactSectionProps {
   onOpenCvPreview: () => void;
@@ -95,6 +95,29 @@ function CertificateIcon() {
       <circle cx="9" cy="7" r="3.75" stroke="currentColor" strokeWidth="1.35" />
       <path
         d="M6.75 10.25L5.75 15.25L9 13.5L12.25 15.25L11.25 10.25"
+        stroke="currentColor"
+        strokeWidth="1.35"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function BriefcaseIcon() {
+  return (
+    <svg viewBox="0 0 18 18" fill="none" className="contact-btn__icon" aria-hidden="true">
+      <rect
+        x="2.25"
+        y="5.25"
+        width="13.5"
+        height="9.5"
+        rx="2"
+        stroke="currentColor"
+        strokeWidth="1.35"
+      />
+      <path
+        d="M6.5 5.25V4C6.5 3.31 7.06 2.75 7.75 2.75H10.25C10.94 2.75 11.5 3.31 11.5 4V5.25M2.25 9.25H15.75"
         stroke="currentColor"
         strokeWidth="1.35"
         strokeLinecap="round"
@@ -233,6 +256,17 @@ export function AboutContactSection({ onOpenCvPreview }: AboutContactSectionProp
                 >
                   <GitHubIcon />
                   <span>GitHub</span>
+                  <ArrowUpRightIcon className="pill-btn__arrow" />
+                </a>
+
+                <a
+                  href={JOBSTREET_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="pill-btn pill-btn--contact-secondary"
+                >
+                  <BriefcaseIcon />
+                  <span>JobStreet</span>
                   <ArrowUpRightIcon className="pill-btn__arrow" />
                 </a>
               </div>

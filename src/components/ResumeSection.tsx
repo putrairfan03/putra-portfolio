@@ -129,6 +129,17 @@ export function ResumeSection() {
                   {RESUME_CONTACT.linkedin}
                 </a>
               </div>
+              <div className="resume-contact-item">
+                <span className="resume-contact-item__label">JobStreet</span>
+                <a
+                  href={RESUME_CONTACT.jobstreetUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="resume-contact-item__link"
+                >
+                  JobStreet ↗
+                </a>
+              </div>
             </div>
           </div>
         </div>
