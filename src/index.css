@@ -1371,6 +1371,287 @@ body,
   flex-shrink: 0;
 }
 
+.pill-btn--card-outline {
+  padding: 10.5px 18px;
+  font-size: 13.5px;
+  flex-shrink: 0;
+}
+
+.project-card__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Embedded Live Web App Preview Window */
+.app-preview-window {
+  margin-bottom: 22px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(169, 181, 207, 0.55);
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 12px 28px rgba(139, 147, 170, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition:
+    border-color 0.45s var(--ease-arctic),
+    box-shadow 0.45s var(--ease-arctic);
+}
+
+.project-card:hover .app-preview-window {
+  border-color: rgba(139, 147, 170, 0.68);
+  box-shadow:
+    0 16px 34px rgba(139, 147, 170, 0.24),
+    inset 0 1px 0 var(--pure-white);
+}
+
+.app-preview-chrome {
+  height: 34px;
+  padding: 0 10px 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(180deg, rgba(247, 249, 253, 0.96) 0%, rgba(233, 235, 243, 0.92) 100%);
+  border-bottom: 1px solid rgba(169, 181, 207, 0.4);
+}
+
+.app-preview-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.app-preview-dot {
+  width: 7.5px;
+  height: 7.5px;
+  border-radius: 50%;
+  background: rgba(139, 147, 170, 0.45);
+}
+
+.app-preview-dot:first-child {
+  background: rgba(234, 167, 94, 0.8);
+}
+
+.app-preview-url {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 22px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(189, 200, 224, 0.55);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.app-preview-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--golden-ice);
+  box-shadow: 0 0 8px rgba(233, 161, 27, 0.6);
+  flex-shrink: 0;
+}
+
+.app-preview-url-text {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--slate-gray);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-preview-expand-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--charcoal);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background-color 0.3s var(--ease-arctic),
+    color 0.3s var(--ease-arctic);
+}
+
+.app-preview-expand-btn:hover {
+  background: var(--midnight);
+  color: var(--pure-white);
+}
+
+.preview-expand-icon {
+  width: 13px;
+  height: 13px;
+}
+
+.app-preview-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #0D1421;
+  cursor: pointer;
+}
+
+.app-preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.6s var(--ease-arctic);
+}
+
+.app-preview-viewport:hover .app-preview-img {
+  transform: scale(1.03);
+}
+
+.app-preview-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 12px;
+  background: linear-gradient(
+    180deg,
+    transparent 52%,
+    rgba(27, 23, 28, 0.32) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.35s var(--ease-arctic);
+}
+
+.app-preview-viewport:hover .app-preview-overlay,
+.app-preview-viewport:focus-visible .app-preview-overlay {
+  opacity: 1;
+}
+
+.app-preview-overlay__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: rgba(27, 23, 28, 0.88);
+  backdrop-filter: blur(8px);
+  color: var(--pure-white);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  transform: translateY(4px);
+  transition: transform 0.35s var(--ease-arctic);
+}
+
+.app-preview-viewport:hover .app-preview-overlay__pill,
+.app-preview-viewport:focus-visible .app-preview-overlay__pill {
+  transform: translateY(0);
+}
+
+/* Interactive Full-Window Live App Modal */
+.app-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 88;
+  background: rgba(20, 18, 24, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 2.2vw, 28px);
+  animation: fade-in-fast 0.28s var(--ease-arctic) both;
+}
+
+.app-modal-shell {
+  width: min(1220px, 100%);
+  height: min(86vh, 840px);
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  overflow: hidden;
+  background: rgba(246, 248, 253, 0.96);
+  border: 1.5px solid rgba(255, 255, 255, 0.94);
+  box-shadow: 0 34px 76px rgba(0, 0, 0, 0.42);
+  animation: fade-up 0.35s var(--ease-arctic) both;
+}
+
+.app-modal-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 12px 18px;
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid rgba(27, 23, 28, 0.09);
+  flex-shrink: 0;
+}
+
+.app-modal-toolbar__left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.app-modal-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.app-modal-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(18px, 1.6vw, 22px);
+  line-height: 1.1;
+  color: var(--midnight);
+}
+
+.app-modal-url {
+  font-size: 11.5px;
+  color: var(--slate-gray);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-modal-toolbar__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.app-modal-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  background: #FFFFFF;
+}
+
+.app-modal-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+@keyframes preview-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 /* Case Study Modal */
 .project-modal-backdrop {
   position: fixed;
@@ -2945,6 +3226,9 @@ body,
   .side-menu-popover,
   .project-modal-backdrop,
   .project-modal,
+  .app-modal-backdrop,
+  .app-modal-shell,
+  .app-preview-skeleton__pulse,
   .cv-modal-backdrop,
   .cv-modal-shell,
   .cert-lightbox-backdrop,
@@ -2982,7 +3266,8 @@ body,
 
   .portfolio-main,
   .cv-modal-toolbar,
-  .cert-lightbox-backdrop {
+  .cert-lightbox-backdrop,
+  .app-modal-backdrop {
     display: none !important;
   }
 

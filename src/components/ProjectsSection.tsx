@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowUpRightIcon } from './Hero';
+import { LiveAppPreview } from './LiveAppPreview';
 
 interface Project {
   id: string;
@@ -9,9 +10,14 @@ interface Project {
   description: string;
   tags: string[];
   liveUrl?: string;
+  displayUrl?: string;
+  previewImage?: string;
   statusNote: string;
   highlights?: string[];
 }
+
+const previewUrl = (filename: string) =>
+  `${import.meta.env.BASE_URL}previews/${filename}`;
 
 const PROJECTS: Project[] = [
   {
@@ -23,6 +29,8 @@ const PROJECTS: Project[] = [
       'Interactive SQL learning web application with gamified levels and automated Google Sheets certificate logging.',
     tags: ['HTML/JS', 'SQL', 'Google Sheets API'],
     liveUrl: 'https://putrairfan03.github.io/sqlquest-academy/',
+    displayUrl: 'putrairfan03.github.io/sqlquest-academy',
+    previewImage: previewUrl('sqlquest-preview.png'),
     statusNote: 'Live Web App',
   },
   {
@@ -34,6 +42,8 @@ const PROJECTS: Project[] = [
       'Interactive Python programming academy designed for beginners to master data fundamentals.',
     tags: ['Python', 'Web App', 'GitHub Pages'],
     liveUrl: 'https://putrairfan03.github.io/pyquest-academy/',
+    displayUrl: 'putrairfan03.github.io/pyquest-academy',
+    previewImage: previewUrl('pyquest-preview.png'),
     statusNote: 'Live Web App',
   },
   {
@@ -70,15 +80,26 @@ const PROJECTS: Project[] = [
 
 export function ProjectsSection() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [previewProject, setPreviewProject] = useState<Project | null>(null);
 
   useEffect(() => {
-    if (!selectedProject) return;
+    if (!selectedProject && !previewProject) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSelectedProject(null);
+      if (e.key === 'Escape') {
+        setSelectedProject(null);
+        setPreviewProject(null);
+      }
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [selectedProject]);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [selectedProject, previewProject]);
 
   const handleRequestWalkthrough = () => {
     setSelectedProject(null);
@@ -112,18 +133,30 @@ export function ProjectsSection() {
         <div className="projects-grid">
           {PROJECTS.map((project) => (
             <article key={project.id} className="glass-card project-card">
-              <div className="project-card__top">
-                <div className="project-card__meta">
-                  <span className="project-card__num">{project.index}</span>
-                  <span className="project-card__dot" aria-hidden="true" />
-                  <span className="project-card__category">{project.category}</span>
+              <div>
+                <div className="project-card__top">
+                  <div className="project-card__meta">
+                    <span className="project-card__num">{project.index}</span>
+                    <span className="project-card__dot" aria-hidden="true" />
+                    <span className="project-card__category">{project.category}</span>
+                  </div>
+                  <span className="project-card__status">{project.statusNote}</span>
                 </div>
-                <span className="project-card__status">{project.statusNote}</span>
-              </div>
 
-              <div className="project-card__body">
-                <h3 className="project-card__title">{project.title}</h3>
-                <p className="project-card__desc">{project.description}</p>
+                {project.liveUrl && project.displayUrl && project.previewImage && (
+                  <LiveAppPreview
+                    title={project.title}
+                    url={project.liveUrl}
+                    displayUrl={project.displayUrl}
+                    previewImage={project.previewImage}
+                    onExpand={() => setPreviewProject(project)}
+                  />
+                )}
+
+                <div className="project-card__body">
+                  <h3 className="project-card__title">{project.title}</h3>
+                  <p className="project-card__desc">{project.description}</p>
+                </div>
               </div>
 
               <div className="project-card__footer">
@@ -136,15 +169,24 @@ export function ProjectsSection() {
                 </ul>
 
                 {project.liveUrl ? (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="pill-btn pill-btn--card"
-                  >
-                    <span>View Live</span>
-                    <ArrowUpRightIcon className="pill-btn__arrow" />
-                  </a>
+                  <div className="project-card__actions">
+                    <button
+                      type="button"
+                      className="pill-btn pill-btn--resume-outline pill-btn--card-outline"
+                      onClick={() => setPreviewProject(project)}
+                    >
+                      <span>Preview</span>
+                    </button>
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="pill-btn pill-btn--card"
+                    >
+                      <span>View Live</span>
+                      <ArrowUpRightIcon className="pill-btn__arrow" />
+                    </a>
+                  </div>
                 ) : (
                   <button
                     type="button"
@@ -160,6 +202,67 @@ export function ProjectsSection() {
           ))}
         </div>
       </div>
+
+      {/* Interactive Live Web App Preview Modal */}
+      {previewProject && previewProject.liveUrl && (
+        <div
+          className="app-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="app-modal-title"
+          onClick={() => setPreviewProject(null)}
+        >
+          <div
+            className="app-modal-shell"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="app-modal-toolbar">
+              <div className="app-modal-toolbar__left">
+                <div className="app-preview-dots" aria-hidden="true">
+                  <span className="app-preview-dot" />
+                  <span className="app-preview-dot" />
+                  <span className="app-preview-dot" />
+                </div>
+                <div className="app-modal-title-group">
+                  <h3 id="app-modal-title" className="app-modal-title">
+                    {previewProject.title}
+                  </h3>
+                  <span className="app-modal-url">{previewProject.displayUrl}</span>
+                </div>
+              </div>
+
+              <div className="app-modal-toolbar__actions">
+                <a
+                  href={previewProject.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="pill-btn pill-btn--card"
+                >
+                  <span>Open Full Tab</span>
+                  <ArrowUpRightIcon className="pill-btn__arrow" />
+                </a>
+                <button
+                  type="button"
+                  className="project-modal__close"
+                  aria-label="Close live app preview"
+                  onClick={() => setPreviewProject(null)}
+                >
+                  ×
+                </button>
+              </div>
+            </div>
+
+            <div className="app-modal-stage">
+              <iframe
+                src={previewProject.liveUrl}
+                title={`${previewProject.title} interactive preview`}
+                sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-downloads"
+                className="app-modal-iframe"
+              />
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Clean frosted modal for private/anonymized case-study projects */}
       {selectedProject && (
