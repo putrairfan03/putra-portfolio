@@ -2,6 +2,13 @@ import { useEffect, useState } from 'react';
 import { ArrowUpRightIcon } from './Hero';
 import { LiveAppPreview } from './LiveAppPreview';
 
+interface ProjectLink {
+  label: string;
+  url: string;
+  variant: 'primary' | 'outline';
+  tooltip?: string;
+}
+
 interface Project {
   id: string;
   index: string;
@@ -12,6 +19,7 @@ interface Project {
   liveUrl?: string;
   displayUrl?: string;
   previewImage?: string;
+  links?: ProjectLink[];
   statusNote: string;
   highlights?: string[];
 }
@@ -62,18 +70,27 @@ const PROJECTS: Project[] = [
     ],
   },
   {
-    id: 'school-monitoring',
+    id: 'spm-trial-social-sciences',
     index: '04',
-    category: 'Workflow Automation',
-    title: 'Automated School Monitoring & Result System',
+    category: 'Academic Analytics',
+    title: '2026 SPM Trial Exam Performance Analysis (Social Sciences)',
     description:
-      'Real-time Google Apps Script web dashboard and automated exam slip generator with barcode scanning.',
-    tags: ['Google Apps Script', 'AppSheet', 'Automation'],
-    statusNote: 'Internal System',
-    highlights: [
-      'Real-time monitoring web dashboard powered by Google Apps Script and AppSheet.',
-      'Automated personalized exam slip generation with integrated barcode scanning for fast verification.',
-      'Significantly reduced manual administrative overhead and human entry errors during exam cycles.',
+      'District-level SPM 2026 trial exam performance reporting—combining a public Canva visual brief (History, Geography & Moral Education) with a live Google Apps Script dashboard (Sports Science & Visual Arts).',
+    tags: ['Google Apps Script', 'Canva Report', 'Data Analytics'],
+    statusNote: 'Live Dashboard & Report',
+    links: [
+      {
+        label: 'Canva Report',
+        url: 'https://canva.link/2g10gu8dmhqp0uk',
+        variant: 'outline',
+        tooltip: 'History, Geography & Moral Education — Public Canva View',
+      },
+      {
+        label: 'Live Dashboard',
+        url: 'https://script.google.com/macros/s/AKfycbx98VN-c_jhmJYiTHuQ3d6LjY2al0-hw7NzV-WZV_DFw44rXVsX85BnZhrmb3iSnRZxYQ/exec',
+        variant: 'primary',
+        tooltip: 'Sports Science & Visual Arts — Live Google Apps Script Dashboard',
+      },
     ],
   },
 ];
@@ -186,6 +203,26 @@ export function ProjectsSection() {
                       <span>View Live</span>
                       <ArrowUpRightIcon className="pill-btn__arrow" />
                     </a>
+                  </div>
+                ) : project.links ? (
+                  <div className="project-card__actions">
+                    {project.links.map((link) => (
+                      <a
+                        key={link.label}
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={link.tooltip}
+                        className={
+                          link.variant === 'primary'
+                            ? 'pill-btn pill-btn--card'
+                            : 'pill-btn pill-btn--resume-outline pill-btn--card-outline'
+                        }
+                      >
+                        <span>{link.label}</span>
+                        <ArrowUpRightIcon className="pill-btn__arrow" />
+                      </a>
+                    ))}
                   </div>
                 ) : (
                   <button
