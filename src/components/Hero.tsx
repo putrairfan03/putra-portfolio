@@ -556,7 +556,7 @@ export function Hero() {
             className="hero-subcopy enter-fade-up"
             style={{ animationDelay: '1400ms' }}
           >
-            Applied mathematics graduate crafting SQL analytics, automated workflows, and interactive web applications.
+            Industrial mathematics graduate crafting SQL analytics, automated workflows, and interactive web applications.
           </p>
 
           <div
