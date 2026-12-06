@@ -9,6 +9,12 @@ interface ProjectLink {
   tooltip?: string;
 }
 
+interface ProjectPhase {
+  step: string;
+  label: string;
+  detail: string;
+}
+
 interface Project {
   id: string;
   index: string;
@@ -20,6 +26,8 @@ interface Project {
   displayUrl?: string;
   previewImage?: string;
   links?: ProjectLink[];
+  phases?: ProjectPhase[];
+  featuredWide?: boolean;
   statusNote: string;
   highlights?: string[];
 }
@@ -93,6 +101,53 @@ const PROJECTS: Project[] = [
       },
     ],
   },
+  {
+    id: 'sql-zero-to-hero',
+    index: '05',
+    category: 'Open-Source SQL Workbook',
+    title: 'Zero to Hero: Practical SQL Data Analytics',
+    description:
+      'End-to-end 19-page hands-on SQLite workbook and production SQL pipeline built around an intentionally messy 3-table e-commerce dataset—guiding learners from raw data auditing to senior-level executive analytics.',
+    tags: ['SQLite', 'SQL Pipeline', 'CTEs & Window Functions', '19-Page E-Book'],
+    statusNote: 'Open Source · Free E-Book',
+    featuredWide: true,
+    phases: [
+      {
+        step: '01',
+        label: 'Data Profiling & Auditing',
+        detail: 'Detecting TEXT storage traps, duplicate keys, date anomalies & join fan-outs',
+      },
+      {
+        step: '02',
+        label: 'Zero-Data-Loss Staging',
+        detail: 'Entity resolution, ISO date normalization & quality-flag row quarantine',
+      },
+      {
+        step: '03',
+        label: 'Executive P&L & Forensic Audit',
+        detail: '$31.3K net revenue KPIs, channel attribution & $42.6K discrepancy audit',
+      },
+      {
+        step: '04',
+        label: 'Senior SQL: CTEs & Windows',
+        detail: 'MoM growth via LAG(), running totals & segment rankings with DENSE_RANK()',
+      },
+    ],
+    links: [
+      {
+        label: '19-Page E-Book (PDF)',
+        url: 'https://github.com/putrairfan03/sql-data-analytics-zero-to-hero/blob/main/Zero-to-Hero-Practical-SQL-Data-Analytics.pdf',
+        variant: 'outline',
+        tooltip: 'View the 19-page Print-Ready A4 Hands-On SQL Workbook PDF',
+      },
+      {
+        label: 'View on GitHub',
+        url: 'https://github.com/putrairfan03/sql-data-analytics-zero-to-hero',
+        variant: 'primary',
+        tooltip: 'Open sql-data-analytics-zero-to-hero repository on GitHub',
+      },
+    ],
+  },
 ];
 
 export function ProjectsSection() {
@@ -149,7 +204,14 @@ export function ProjectsSection() {
 
         <div className="projects-grid">
           {PROJECTS.map((project) => (
-            <article key={project.id} className="glass-card project-card">
+            <article
+              key={project.id}
+              className={
+                project.featuredWide
+                  ? 'glass-card project-card project-card--wide'
+                  : 'glass-card project-card'
+              }
+            >
               <div>
                 <div className="project-card__top">
                   <div className="project-card__meta">
@@ -170,9 +232,31 @@ export function ProjectsSection() {
                   />
                 )}
 
-                <div className="project-card__body">
-                  <h3 className="project-card__title">{project.title}</h3>
-                  <p className="project-card__desc">{project.description}</p>
+                <div
+                  className={
+                    project.phases
+                      ? 'project-card__body project-card__body--split'
+                      : 'project-card__body'
+                  }
+                >
+                  <div>
+                    <h3 className="project-card__title">{project.title}</h3>
+                    <p className="project-card__desc">{project.description}</p>
+                  </div>
+
+                  {project.phases && (
+                    <div className="project-phases" aria-label="4-phase SQL analytics workflow">
+                      {project.phases.map((phase) => (
+                        <div key={phase.step} className="project-phase-item">
+                          <span className="project-phase-item__step">{phase.step}</span>
+                          <div>
+                            <div className="project-phase-item__label">{phase.label}</div>
+                            <div className="project-phase-item__detail">{phase.detail}</div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </div>
 
