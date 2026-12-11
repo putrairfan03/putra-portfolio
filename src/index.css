@@ -1262,6 +1262,10 @@ body,
   gap: 12px;
 }
 
+.project-phases--stacked {
+  margin-top: 22px;
+}
+
 .project-phase-item {
   display: flex;
   align-items: flex-start;

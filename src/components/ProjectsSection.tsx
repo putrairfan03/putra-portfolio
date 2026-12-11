@@ -25,6 +25,7 @@ interface Project {
   liveUrl?: string;
   displayUrl?: string;
   previewImage?: string;
+  repoUrl?: string;
   links?: ProjectLink[];
   phases?: ProjectPhase[];
   featuredWide?: boolean;
@@ -63,8 +64,68 @@ const PROJECTS: Project[] = [
     statusNote: 'Live Web App',
   },
   {
-    id: 'bmi-sql',
+    id: 'cppquest',
     index: '03',
+    category: 'Interactive Academy',
+    title: 'C++Quest: Numerical & OOP Academy',
+    description:
+      'Interactive 6-chapter C++ academy covering numerical computing, heap pointers, bisection root-finding, and object-oriented polymorphism across 24 browser-based missions.',
+    tags: ['C++', 'TypeScript', 'Numerical Computing'],
+    liveUrl: 'https://putrairfan03.github.io/cppquest-academy/',
+    displayUrl: 'putrairfan03.github.io/cppquest-academy',
+    previewImage: previewUrl('cppquest-preview.png'),
+    repoUrl: 'https://github.com/putrairfan03/cppquest-academy',
+    statusNote: 'Live Web App',
+  },
+  {
+    id: 'sql-zero-to-hero',
+    index: '04',
+    category: 'Open-Source SQL Workbook',
+    title: 'Zero to Hero: Practical SQL Data Analytics',
+    description:
+      'End-to-end 19-page hands-on SQLite workbook and production SQL pipeline built around an intentionally messy 3-table e-commerce dataset—guiding learners from raw data auditing to senior-level executive analytics.',
+    tags: ['SQLite', 'SQL Pipeline', 'CTEs & Window Functions', '19-Page E-Book'],
+    statusNote: 'Open Source · Free E-Book',
+    phases: [
+      {
+        step: '01',
+        label: 'Data Profiling & Auditing',
+        detail: 'TEXT storage traps, duplicate keys, date anomalies & join fan-outs',
+      },
+      {
+        step: '02',
+        label: 'Zero-Data-Loss Staging',
+        detail: 'Entity resolution, ISO date normalization & row quarantine',
+      },
+      {
+        step: '03',
+        label: 'Executive P&L & Forensic Audit',
+        detail: '$31.3K net revenue KPIs & $42.6K discrepancy audit',
+      },
+      {
+        step: '04',
+        label: 'Senior SQL: CTEs & Windows',
+        detail: 'MoM growth via LAG(), running totals & DENSE_RANK()',
+      },
+    ],
+    links: [
+      {
+        label: '19-Page E-Book (PDF)',
+        url: 'https://github.com/putrairfan03/sql-data-analytics-zero-to-hero/blob/main/Zero-to-Hero-Practical-SQL-Data-Analytics.pdf',
+        variant: 'outline',
+        tooltip: 'View the 19-page Print-Ready A4 Hands-On SQL Workbook PDF',
+      },
+      {
+        label: 'View on GitHub',
+        url: 'https://github.com/putrairfan03/sql-data-analytics-zero-to-hero',
+        variant: 'primary',
+        tooltip: 'Open sql-data-analytics-zero-to-hero repository on GitHub',
+      },
+    ],
+  },
+  {
+    id: 'bmi-sql',
+    index: '05',
     category: 'Data Analytics',
     title: 'District School Health & BMI SQL Analysis',
     description:
@@ -79,7 +140,7 @@ const PROJECTS: Project[] = [
   },
   {
     id: 'spm-trial-social-sciences',
-    index: '04',
+    index: '06',
     category: 'Academic Analytics',
     title: '2026 SPM Trial Exam Performance Analysis (Social Sciences)',
     description:
@@ -98,53 +159,6 @@ const PROJECTS: Project[] = [
         url: 'https://script.google.com/macros/s/AKfycbx98VN-c_jhmJYiTHuQ3d6LjY2al0-hw7NzV-WZV_DFw44rXVsX85BnZhrmb3iSnRZxYQ/exec',
         variant: 'primary',
         tooltip: 'Sports Science & Visual Arts — Live Google Apps Script Dashboard',
-      },
-    ],
-  },
-  {
-    id: 'sql-zero-to-hero',
-    index: '05',
-    category: 'Open-Source SQL Workbook',
-    title: 'Zero to Hero: Practical SQL Data Analytics',
-    description:
-      'End-to-end 19-page hands-on SQLite workbook and production SQL pipeline built around an intentionally messy 3-table e-commerce dataset—guiding learners from raw data auditing to senior-level executive analytics.',
-    tags: ['SQLite', 'SQL Pipeline', 'CTEs & Window Functions', '19-Page E-Book'],
-    statusNote: 'Open Source · Free E-Book',
-    featuredWide: true,
-    phases: [
-      {
-        step: '01',
-        label: 'Data Profiling & Auditing',
-        detail: 'Detecting TEXT storage traps, duplicate keys, date anomalies & join fan-outs',
-      },
-      {
-        step: '02',
-        label: 'Zero-Data-Loss Staging',
-        detail: 'Entity resolution, ISO date normalization & quality-flag row quarantine',
-      },
-      {
-        step: '03',
-        label: 'Executive P&L & Forensic Audit',
-        detail: '$31.3K net revenue KPIs, channel attribution & $42.6K discrepancy audit',
-      },
-      {
-        step: '04',
-        label: 'Senior SQL: CTEs & Windows',
-        detail: 'MoM growth via LAG(), running totals & segment rankings with DENSE_RANK()',
-      },
-    ],
-    links: [
-      {
-        label: '19-Page E-Book (PDF)',
-        url: 'https://github.com/putrairfan03/sql-data-analytics-zero-to-hero/blob/main/Zero-to-Hero-Practical-SQL-Data-Analytics.pdf',
-        variant: 'outline',
-        tooltip: 'View the 19-page Print-Ready A4 Hands-On SQL Workbook PDF',
-      },
-      {
-        label: 'View on GitHub',
-        url: 'https://github.com/putrairfan03/sql-data-analytics-zero-to-hero',
-        variant: 'primary',
-        tooltip: 'Open sql-data-analytics-zero-to-hero repository on GitHub',
       },
     ],
   },
@@ -234,7 +248,7 @@ export function ProjectsSection() {
 
                 <div
                   className={
-                    project.phases
+                    project.phases && project.featuredWide
                       ? 'project-card__body project-card__body--split'
                       : 'project-card__body'
                   }
@@ -245,7 +259,14 @@ export function ProjectsSection() {
                   </div>
 
                   {project.phases && (
-                    <div className="project-phases" aria-label="4-phase SQL analytics workflow">
+                    <div
+                      className={
+                        project.featuredWide
+                          ? 'project-phases'
+                          : 'project-phases project-phases--stacked'
+                      }
+                      aria-label="4-phase SQL analytics workflow"
+                    >
                       {project.phases.map((phase) => (
                         <div key={phase.step} className="project-phase-item">
                           <span className="project-phase-item__step">{phase.step}</span>
@@ -278,6 +299,17 @@ export function ProjectsSection() {
                     >
                       <span>Preview</span>
                     </button>
+                    {project.repoUrl && (
+                      <a
+                        href={project.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="pill-btn pill-btn--resume-outline pill-btn--card-outline"
+                      >
+                        <span>GitHub</span>
+                        <ArrowUpRightIcon className="pill-btn__arrow" />
+                      </a>
+                    )}
                     <a
                       href={project.liveUrl}
                       target="_blank"
