@@ -105,13 +105,28 @@ const PROJECTS: Project[] = [
     statusNote: 'Live Web App',
   },
   {
-    id: 'sql-zero-to-hero',
+    id: 'hanlingo',
     index: '04',
+    category: 'Interactive Language Studio',
+    title: 'HànLingo (汉乐): HSK 3.0 Mandarin Studio',
+    description:
+      'Interactive HSK 3.0 Mandarin learning studio covering 10,898 official words across Levels 1–9, 3D flashcards, 4-mode quizzes, graded stories, Tian Zi Ge Hanzi stroke writing, and neural voice audio.',
+    tags: ['React 19', 'TypeScript', 'Tailwind CSS', 'Hanzi Writer'],
+    liveUrl: 'https://putrairfan03.github.io/hanlingo/',
+    displayUrl: 'putrairfan03.github.io/hanlingo',
+    previewImage: previewUrl('hanlingo-preview.png'),
+    repoUrl: 'https://github.com/putrairfan03/hanlingo',
+    statusNote: 'Live Web App',
+  },
+  {
+    id: 'sql-zero-to-hero',
+    index: '05',
     category: 'Open-Source SQL Workbook',
     title: 'Zero to Hero: Practical SQL Data Analytics',
     description:
       'End-to-end 19-page hands-on SQLite workbook and production SQL pipeline built around an intentionally messy 3-table e-commerce dataset—guiding learners from raw data auditing to senior-level executive analytics.',
     tags: ['SQLite', 'SQL Pipeline', 'CTEs & Window Functions', '19-Page E-Book'],
+    featuredWide: true,
     statusNote: 'Open Source · Free E-Book',
     phases: [
       {
@@ -152,7 +167,7 @@ const PROJECTS: Project[] = [
   },
   {
     id: 'bmi-sql',
-    index: '05',
+    index: '06',
     category: 'Data Analytics',
     title: 'District School Health & BMI SQL Analysis',
     description:
@@ -167,7 +182,7 @@ const PROJECTS: Project[] = [
   },
   {
     id: 'spm-trial-social-sciences',
-    index: '06',
+    index: '07',
     category: 'Academic Analytics',
     title: '2026 SPM Trial Exam Performance Analysis (Social Sciences)',
     description:
@@ -191,7 +206,7 @@ const PROJECTS: Project[] = [
   },
   {
     id: 'r-retail-customer-analytics',
-    index: '07',
+    index: '08',
     category: 'Data Analytics & Statistical Modeling',
     period: 'December 2026',
     title: 'Retail Sales & Customer Retention Analytics in R',
