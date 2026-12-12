@@ -51,6 +51,15 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
 
 export const RESUME_PROJECTS: ResumeProjectItem[] = [
   {
+    title: 'Retail Sales & Customer Retention Analytics in R',
+    tool: 'R, tidyverse, ggplot2, ANOVA, GLM & K-Means',
+    period: 'December 2026',
+    bullets: [
+      'Engineered a reproducible dplyr, tidyr, and lubridate ETL pipeline resolving 7 real-world data anomalies and validated multi-branch revenue variance via One-Way ANOVA (p < 0.001) with high-resolution ggplot2 visual reports.',
+      'Built a Logistic Regression (glm) retention model achieving 81.25% classification accuracy (identifying service wait time as the primary churn driver, Odds Ratio = 0.515), segmented customers into 3 actionable tiers (VIP, Regular, Casual) via K-Means Clustering, and authored a 3-volume R technical handbook series.',
+    ],
+  },
+  {
     title: 'Academic Results Automation',
     tool: 'Google Apps Script',
     period: 'October 2026',

@@ -684,7 +684,7 @@ export function Hero() {
             scrollToSection('#projects');
           }}
         >
-          <span>FEATURED WORK (06)</span>
+          <span>FEATURED WORK (07)</span>
           <span className="util-left__line" aria-hidden="true" />
         </a>
 
