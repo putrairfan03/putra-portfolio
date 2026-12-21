@@ -105,8 +105,22 @@ const PROJECTS: Project[] = [
     statusNote: 'Live Web App',
   },
   {
-    id: 'hanlingo',
+    id: 'bicraft',
     index: '04',
+    category: 'Interactive Academy',
+    title: 'BI Craft Academy: Power BI Studio',
+    description:
+      'Interactive Power BI learning web app (0 to Dashboard) featuring a live Power Query ETL simulator, Star Schema explorer, copy-ready DAX cheat sheet, cross-filtering Recharts dashboard sandbox, and downloadable practice CSVs.',
+    tags: ['Power BI', 'React', 'TypeScript', 'Recharts'],
+    liveUrl: 'https://putrairfan03.github.io/bi-craft-academy/',
+    displayUrl: 'putrairfan03.github.io/bi-craft-academy',
+    previewImage: previewUrl('bicraft-preview.png'),
+    repoUrl: 'https://github.com/putrairfan03/bi-craft-academy',
+    statusNote: 'Live Web App',
+  },
+  {
+    id: 'hanlingo',
+    index: '05',
     category: 'Interactive Language Studio',
     title: 'HànLingo (汉乐): HSK 3.0 Mandarin Studio',
     description:
@@ -120,13 +134,12 @@ const PROJECTS: Project[] = [
   },
   {
     id: 'sql-zero-to-hero',
-    index: '05',
+    index: '06',
     category: 'Open-Source SQL Workbook',
     title: 'Zero to Hero: Practical SQL Data Analytics',
     description:
       'End-to-end 19-page hands-on SQLite workbook and production SQL pipeline built around an intentionally messy 3-table e-commerce dataset—guiding learners from raw data auditing to senior-level executive analytics.',
     tags: ['SQLite', 'SQL Pipeline', 'CTEs & Window Functions', '19-Page E-Book'],
-    featuredWide: true,
     statusNote: 'Open Source · Free E-Book',
     phases: [
       {
@@ -167,7 +180,7 @@ const PROJECTS: Project[] = [
   },
   {
     id: 'bmi-sql',
-    index: '06',
+    index: '07',
     category: 'Data Analytics',
     title: 'District School Health & BMI SQL Analysis',
     description:
@@ -182,7 +195,7 @@ const PROJECTS: Project[] = [
   },
   {
     id: 'spm-trial-social-sciences',
-    index: '07',
+    index: '08',
     category: 'Academic Analytics',
     title: '2026 SPM Trial Exam Performance Analysis (Social Sciences)',
     description:
@@ -206,7 +219,7 @@ const PROJECTS: Project[] = [
   },
   {
     id: 'r-retail-customer-analytics',
-    index: '08',
+    index: '09',
     category: 'Data Analytics & Statistical Modeling',
     period: 'December 2026',
     title: 'Retail Sales & Customer Retention Analytics in R',
